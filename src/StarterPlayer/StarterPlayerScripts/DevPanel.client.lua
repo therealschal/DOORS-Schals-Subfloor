@@ -30,7 +30,7 @@ toggle.Parent = gui
 
 local panel = Instance.new("Frame")
 panel.Name = "Panel"
-panel.Size = UDim2.fromOffset(230, 270)
+panel.Size = UDim2.fromOffset(230, 310)
 panel.Position = UDim2.fromOffset(16, 58)
 panel.BackgroundColor3 = Color3.fromRGB(18, 25, 38)
 panel.BorderSizePixel = 0
@@ -69,6 +69,7 @@ local commands = {
 	{label = "Give Vitamins", command = "Vitamins"},
 	{label = "Heal", command = "Heal"},
 	{label = "Reset Character", command = "Reset"},
+	{label = "Teleport to Seek Chase", command = "TeleportSeek"},
 }
 
 for index, entry in ipairs(commands) do
