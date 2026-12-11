@@ -1,40 +1,28 @@
 # DOORS: Schal's Subfloor
 
-An original Roblox fan-game prototype built with **Luau**. This repository contains the code and setup documentation; Roblox models, animations, and sounds are added in Roblox Studio.
+Ein Roblox-Luau-Fanprojekt und Browser-Prototyp.
 
-> Fan project, not affiliated with or endorsed by LSPLASH or Roblox. Do not use official game assets, music, or characters without permission.
+## Browser-Demo
 
-## Current prototype
+Die Datei `index.html` enthält eine kleine, eigenständige Browser-Demo mit zehn Räumen und interaktiven Türen. Sie benötigt keine externen Bibliotheken.
 
-- Configurable room generation from templates in `ServerStorage`.
-- Basic proximity-prompt doors that open when interacted with.
-- A clean place to add original entities, Lights, and later areas such as the Mines and Castle.
+### GitHub Pages aktivieren
 
-## Roblox Studio setup
+1. Öffne **Settings → Pages**.
+2. Unter **Build and deployment** wähle **Deploy from a branch**.
+3. Wähle den Branch **main** und den Ordner **/(root)**.
+4. Speichere. Nach dem Veröffentlichen zeigt GitHub dort die Website-Adresse an.
 
-1. Create a new Roblox experience and open it in Roblox Studio.
-2. In **ReplicatedStorage**, create a folder named `Modules`.
-3. Put `Config.lua` and `EntityConfig.lua` from this repository into that folder as **ModuleScripts**.
-4. In **ServerScriptService**, create a Script named `RoomGenerator` and paste in `src/ServerScriptService/RoomGenerator.server.lua`.
-5. In **ServerScriptService**, create another Script named `DoorController` and paste in `src/ServerScriptService/DoorController.server.lua`.
-6. In **ServerStorage**, create a folder named `RoomTemplates`.
-7. Add three **Model** templates inside it:
-   - `StartRoom`
-   - `StandardRoom`
-   - `EndRoom`
-8. Each room model needs two anchored BaseParts named `Entrance` and `Exit`. These are alignment markers; make them transparent and non-collidable.
-9. A room can also contain a BasePart named `Door`. The script adds a ProximityPrompt automatically.
-10. Press **Play** to test the generated route.
+**Hinweis zur Sichtbarkeit:** Bei einem privaten Repository hängt GitHub Pages davon ab, welchen GitHub-Plan du hast. Stelle das Repository nicht öffentlich, nur um die Demo zu testen, ohne vorher zu überlegen, ob du den Code öffentlich teilen möchtest.
 
-### Room template tips
+## Roblox-Luau-Prototyp
 
-- Make sure `Entrance` and `Exit` are positioned at the points where rooms should connect.
-- Keep the marker parts inside their room model.
-- The first version uses a simple straight route. Branches, keys, locks, and room numbering can come later.
+Die Dateien unter `src/` sind für Roblox Studio gedacht. Die Browser-Demo ist davon getrennt und bildet nur eine kleine Vorschau der Idee ab.
 
-## Project structure
+## Projektstruktur
 
 ```
+index.html
 src/
   ReplicatedStorage/
     Modules/
@@ -44,15 +32,9 @@ src/
     RoomGenerator.server.lua
     DoorController.server.lua
 docs/
-  ROADMAP.md
   LORE.md
+  ROADMAP.md
 default.project.json
 ```
 
-## Lore direction
-
-Schal is the Architect and a dark-blue healing Light. Moonlight is a motherly Light. The intended route is **Subfloor → Mines → Castle**. These are original fan-project concepts; the actual story, models, and names should be developed carefully and respectfully.
-
-## Development
-
-Start with the room-generation prototype, test it in Studio, then add one feature at a time. Keep scripts readable and test changes in a separate place before publishing.
+Fanprojekt; nicht offiziell mit LSPLASH oder Roblox verbunden. Verwende nur Assets, für die du die nötigen Rechte hast.
