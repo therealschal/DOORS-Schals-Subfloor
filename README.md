@@ -15,6 +15,10 @@ Die Datei `index.html` enthält eine kleine, eigenständige Browser-Demo mit zeh
 
 **Hinweis zur Sichtbarkeit:** Bei einem privaten Repository hängt GitHub Pages davon ab, welchen GitHub-Plan du hast. Stelle das Repository nicht öffentlich, nur um die Demo zu testen, ohne vorher zu überlegen, ob du den Code öffentlich teilen möchtest.
 
+## Seek-Chase-Browser-Test
+
+Die Datei `seek-chase.html` enthält einen kleinen, spielbaren Seek-Chase-Test mit sechs Hindernissen, drei Versuchen und Moonlight-Hinweisen. Steuerung über die Bildschirmknöpfe oder Pfeiltasten/WASD. Öffne die Datei lokal im Browser oder hoste sie später über einen geeigneten statischen Webhost.
+
 ## Roblox-Luau-Prototyp
 
 Die Dateien unter `src/` sind für Roblox Studio gedacht. Die Browser-Demo ist davon getrennt und bildet nur eine kleine Vorschau der Idee ab.
