@@ -135,6 +135,18 @@ remote.OnServerEvent:Connect(function(player, command)
 		end
 	elseif command == "Reset" then
 		player:LoadCharacter()
+	elseif command == "TeleportSeek" then
+		local spawnPart = workspace:FindFirstChild("SeekChaseSpawn", true)
+		if not spawnPart or not spawnPart:IsA("BasePart") then
+			warn("[DevPanel] Add a BasePart named 'SeekChaseSpawn' where the Seek chase should begin.")
+			return
+		end
+
+		local character = player.Character
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		if root then
+			character:PivotTo(spawnPart.CFrame + Vector3.new(0, 3, 0))
+		end
 	end
 end)
 
