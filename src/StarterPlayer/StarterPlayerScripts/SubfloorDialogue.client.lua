@@ -11,7 +11,7 @@ local remote = ReplicatedStorage:WaitForChild("SubfloorDialogueEvent")
 local dialogue = {
 	{speaker = "PLAYER", text = "Can we PLEASE have one normal day?"},
 	{speaker = "SCHAL", text = "No."},
-	{speaker = "MOONLIGHT", text = "Schal…"},
+	{speaker = "MOONLIGHT", text = "Schal..."},
 	{speaker = "SCHAL", text = "What?"},
 }
 
