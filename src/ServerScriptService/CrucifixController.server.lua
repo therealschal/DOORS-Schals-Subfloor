@@ -2,10 +2,9 @@
 -- Tag an Entity Model with CollectionService tag "Entity", or set its IsEntity
 -- attribute to true, so the Crucifix can detect it.
 --
--- The project does not have a separate player KillHitbox yet. For now, the
--- Crucifix uses a box centered on the HumanoidRootPart, sized slightly larger
--- than the intended kill-hitbox area. Adjust the constants below when that
--- hitbox is added.
+-- Creates a visible-to-the-engine (but invisible in-game) KillHitbox part.
+-- When the Crucifix is equipped, the KillHitbox becomes very narrow while
+-- the separate Crucifix detection box surrounds the player.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -20,8 +19,9 @@ local CHECK_INTERVAL = 0.1
 -- Approximate dimensions of the player's normal kill-hitbox area.
 local KILL_HITBOX_SIZE = Vector3.new(8, 7, 8)
 
--- Adds a 1.5-stud shell around the normal hitbox on every side.
+-- The equipped Crucifix detection area surrounds the player.
 -- Roblox world distances are measured in studs, not pixels.
+local NARROW_KILL_HITBOX_SIZE = Vector3.new(1, 7, 1)
 local CRUCIFIX_PADDING = 1.5
 local CRUCIFIX_HITBOX_SIZE = KILL_HITBOX_SIZE + Vector3.new(
 	CRUCIFIX_PADDING * 2,
@@ -76,14 +76,49 @@ local function giveCrucifix(player)
 	end
 end
 
+local function createKillHitbox(character)
+	local root = character:WaitForChild("HumanoidRootPart", 10)
+	if not root then
+		return nil
+	end
+
+	local hitbox = character:FindFirstChild("KillHitbox")
+	if not hitbox then
+		hitbox = Instance.new("Part")
+		hitbox.Name = "KillHitbox"
+		hitbox.Size = KILL_HITBOX_SIZE
+		hitbox.Transparency = 1
+		hitbox.Anchored = false
+		hitbox.CanCollide = false
+		hitbox.CanTouch = true
+		hitbox.CanQuery = true
+		hitbox.Massless = true
+		hitbox.CFrame = root.CFrame
+		hitbox.Parent = character
+
+		local weld = Instance.new("WeldConstraint")
+		weld.Part0 = root
+		weld.Part1 = hitbox
+		weld.Parent = hitbox
+	end
+
+	return hitbox
+end
+
 local function setupPlayer(player)
 	giveCrucifix(player)
 
-	player.CharacterAdded:Connect(function()
+	local function onCharacterAdded(character)
 		task.defer(function()
 			giveCrucifix(player)
+			createKillHitbox(character)
 		end)
-	end)
+	end
+
+	player.CharacterAdded:Connect(onCharacterAdded)
+	if player.Character then
+		onCharacterAdded(player.Character)
+	end
 end
 
 local function setupTool(tool, player)
@@ -95,9 +130,19 @@ local function setupTool(tool, player)
 	local equipped = false
 	local lastCheck = 0
 	local hitboxConnection
+	local currentKillHitbox
+
+	local function setKillHitboxSize(size)
+		local character = player.Character
+		currentKillHitbox = character and character:FindFirstChild("KillHitbox")
+		if currentKillHitbox then
+			currentKillHitbox.Size = size
+		end
+	end
 
 	local function stopHitbox()
 		equipped = false
+		setKillHitboxSize(KILL_HITBOX_SIZE)
 		if hitboxConnection then
 			hitboxConnection:Disconnect()
 			hitboxConnection = nil
@@ -116,6 +161,7 @@ local function setupTool(tool, player)
 		end
 
 		equipped = true
+		setKillHitboxSize(NARROW_KILL_HITBOX_SIZE)
 		lastCheck = 0
 
 		local overlapParams = OverlapParams.new()
@@ -142,8 +188,8 @@ local function setupTool(tool, player)
 				return
 			end
 
-			-- This query is the Crucifix hitbox. It surrounds the player,
-			-- just like a kill hitbox, but extends farther outward.
+			-- This separate query is the Crucifix hitbox. It surrounds
+			-- the player while the normal KillHitbox is narrowed.
 			local nearbyParts = Workspace:GetPartBoundsInBox(
 				root.CFrame,
 				CRUCIFIX_HITBOX_SIZE,
